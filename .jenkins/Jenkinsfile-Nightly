@@ -1,5 +1,22 @@
 pipeline {
-    agent any
+    agent {
+        dockerfile {
+            // filename is relative to dir.
+            filename 'Dockerfile'
+            dir '.jenkins'
+            label 'linux'
+        }
+    }
+    environment {
+        // Override the Mac paths in Jenkins' global env.
+        JAVA_HOME = '/opt/java/openjdk'
+        ANDROID_HOME = '/opt/android-sdk'
+        ANDROID_SDK_ROOT = '/opt/android-sdk'
+        // The container user has no home.
+        HOME = "${env.WORKSPACE}/.ci-home"
+        GRADLE_USER_HOME = "${env.WORKSPACE}/.ci-home/gradle"
+        ANDROID_USER_HOME = "${env.WORKSPACE}/.ci-home/android"
+    }
     triggers {
         cron('H 0 * * *')
     }
