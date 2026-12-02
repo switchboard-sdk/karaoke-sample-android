@@ -17,8 +17,7 @@ RUN mkdir -p "$ANDROID_HOME/cmdline-tools" \
     && mv /tmp/cmdline-tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest" \
     && rm -rf /tmp/cmdline-tools /tmp/cmdline-tools.zip
 
+# Writable, so AGP can add SDK packages as the agent's user. Same layer, so the SDK isn't stored twice.
 RUN yes | sdkmanager --licenses > /dev/null \
-    && sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
-
-# Writable, so AGP can add SDK packages as the agent's user.
-RUN chmod -R a+w "$ANDROID_HOME"
+    && sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0" \
+    && chmod -R a+w "$ANDROID_HOME"
